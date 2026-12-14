@@ -1,4 +1,7 @@
 import { type ProgrammeName, type Work, works } from './works'
+import programmeContent from '../content/programmes.json'
+
+const copy: Record<string, { text: string; more: string[] } | undefined> = programmeContent
 
 // The New Spaces programmes, in the order the front page shows them. A project
 // joins one through its Programme field in the editor. Keep the names in step
@@ -8,7 +11,7 @@ import { type ProgrammeName, type Work, works } from './works'
 // of several projects shows one from each project, a single project its cover.
 // `until` carries a programme's years past its last project here (Artist
 // Grant: the 2026 winners are announced but not yet added).
-const definitions: { name: ProgrammeName; id: string; text?: string; photographs?: string[]; until?: string }[] = [
+const definitions: { name: ProgrammeName; id: string; photographs?: string[]; until?: string }[] = [
   { name: 'Artist Membership', id: 'artist-membership' },
   // One per year: the stilt walker at night (2021), the painted figures (2022),
   // the studio (2023), the carved bed (2024).
@@ -25,8 +28,7 @@ const definitions: { name: ProgrammeName; id: string; text?: string; photographs
     '/work/rooms-of-neighbours/016-ae3654fffd91.webp',
     '/work/rooms-of-neighbours/041-6a36fcea35ef.webp',
   ] },
-  // Draft, from Ben's own description of the series; replace with approved copy.
-  { name: 'Performance By', id: 'performance-by', text: 'An iterative series presenting live music and performance art in underused public space.', photographs: [
+  { name: 'Performance By', id: 'performance-by', photographs: [
     // YHWH Nailgun: the pit from above, wide from above, the crowd from above.
     '/work/yhwh-nailgun-marble-arch-pit/031-577495eca847.webp',
     '/work/yhwh-nailgun-marble-arch-pit/020-ef448e9e2c2b.webp',
@@ -41,8 +43,8 @@ export type Programme = {
   name: ProgrammeName
   /** Names the programme in the address: /?filter=performance-by */
   id: string
-  /** One or two sentences; empty until approved copy exists. */
   text: string
+  more: string[]
   works: Work[]
   /** "2025", or "2021–2024". */
   years: string
@@ -57,14 +59,17 @@ export const coverOf = (work: Work) => work.featuredImage || work.images[0]?.src
 
 const firstSentence = (text: string) => text.match(/^[^\n]+?[.!?](?=\s|$)/)?.[0] ?? ''
 
-export const programmes: Programme[] = definitions.map(({ name, id, text, photographs = [], until }) => {
+export const programmes: Programme[] = definitions.map(({ name, id, photographs = [], until }) => {
   const members = works.filter((work) => work.programme === name)
   const years = [...new Set([...members.map((work) => String(work.year)), ...(until ? [until] : [])])].sort()
   const single = members.length === 1 ? members[0] : undefined
+  const description = single?.description.trim() ?? ''
+  const lead = firstSentence(description)
   return {
     name,
     id,
-    text: text ?? (single ? firstSentence(single.description) : ''),
+    text: copy[id]?.text ?? lead,
+    more: copy[id]?.more ?? description.slice(lead.length).split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean),
     works: members,
     years: years.length > 1 ? `${years[0]}–${years.at(-1)}` : String(years[0] ?? ''),
     // Works arrive newest first, so the cover comes from the latest project.

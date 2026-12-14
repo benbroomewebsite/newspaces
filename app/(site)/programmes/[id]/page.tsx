@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Header, ProjectCard } from '@/components/home'
 import { ReturnPosition } from '@/components/return-position'
-import { placeholder } from '@/lib/placeholder'
 import { programmeById, programmes } from '@/lib/programmes'
 
 // A programme of several projects (Artist Grant, Performance By): its text as
@@ -30,7 +29,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ id: 
     <ReturnPosition />
     <Header />
     <p className="ns-intro">
-      <strong>{programme.name}</strong> ({programme.years}). {programme.text || placeholder.programme}
+      <strong>{programme.name}</strong> ({programme.years}). {programme.text}
     </p>
     <div className="ns-work">
       {programme.works.map((work) => <ProjectCard key={work.slug} work={work} />)}

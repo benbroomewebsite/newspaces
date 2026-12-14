@@ -1,0 +1,20 @@
+{
+  "artist-membership": {
+    "text": "A London project that shares gallery membership cards among artists.",
+    "more": [
+      "Artists can use the shared memberships to visit gallery exhibitions. The project page brings together photographs from 2025 and links to The Guardian’s coverage."
+    ]
+  },
+  "artist-grant": {
+    "text": "Artist Grant supports artists working across photography, film, sculpture, music and performance.",
+    "more": [
+      "The archive brings together the judging panels and recipients from the 2021 to 2024 editions. It includes Hillario Reyes’s work across sound, installation and cinema, Andina Marie Osorio’s photographs and installations about family and domestic space, and Rat Section’s collaborative music and performance."
+    ]
+  },
+  "performance-by": {
+    "text": "An ongoing series presenting live music and performance art in underused public spaces.",
+    "more": [
+      "The performances take place across London, from park bandstands to Crystal Palace Bowl and the Marble Arch Pit. The archive includes Slauson Malone 1 at Ruskin Park Bandstand, Klein & The Twins at Crystal Palace Bowl, and YHWH Nailgun at Marble Arch Pit."
+    ]
+  }
+}

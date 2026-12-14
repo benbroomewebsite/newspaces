@@ -1,10 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { contact } from '@/lib/bio'
+import { aboutParagraphs, contact } from '@/lib/bio'
 import { mediaHref } from '@/lib/media'
-import { placeholder } from '@/lib/placeholder'
 import { coverOf, type Programme, programmes } from '@/lib/programmes'
-import { headerStyle, siteName, siteTagline } from '@/lib/site'
+import { headerStyle, siteDescription, siteName, siteTagline } from '@/lib/site'
 import type { Work } from '@/lib/works'
 import { HomeLink } from '@/components/home-link'
 import { ProgrammeList } from '@/components/programme-list'
@@ -25,13 +24,13 @@ export function Home() {
     <ReturnPosition />
     <h1 className="sr-only">{siteName} — {siteTagline}</h1>
     <Header />
-    <p className="ns-hooder-text">{placeholder.description}</p>
+    <p className="ns-hooder-text">{siteDescription}</p>
     <Photographs />
     <Information />
   </main>
 }
 
-// The text-first front page (/text), after Ben's note that the words matter
+// The text-first front page, after Ben's note that the words matter
 // more than the pictures: no white boxes, a plain header as on Ben's
 // portfolio, the description beneath the name at the header's size, then the
 // programmes as a list between rules, each row opening in place (see
@@ -44,10 +43,10 @@ export function TextHome() {
       <HomeLink className="ns-plain-name">{siteName}</HomeLink>
       <nav aria-label="Sections"><HomeLink current>Work</HomeLink>, <a href="#about">About</a>, <a href="#trustees">Trustees</a>, <a href="#contact">Contact</a></nav>
     </header>
-    <p className="ns-lede">{placeholder.description}</p>
+    <p className="ns-lede">{siteDescription}</p>
     <ProgrammeList entries={programmes.map((programme) => ({
       id: programme.id, name: programme.name, years: programme.years, href: programme.href,
-      text: programme.text || placeholder.programme, more: moreOf(programme), images: picturesOf(programme),
+      text: programme.text, more: programme.more, images: picturesOf(programme),
     }))} />
     <Information />
   </main>
@@ -75,15 +74,6 @@ function picturesOf(programme: Programme) {
       src: mediaHref(image.src), alt: image.alt || work.title,
       label: single ? image.group || '' : work.indexTitle, href: `/work/${work.slug}`,
     }))
-}
-
-// The rest of a programme's description, shown when its row opens: for a
-// single project, its own description after the sentence already shown;
-// otherwise placeholder copy until New Spaces writes one.
-function moreOf(programme: Programme) {
-  const own = programme.works.length === 1 ? programme.works[0].description.trim() : ''
-  const rest = own.startsWith(programme.text) ? own.slice(programme.text.length).trim() : ''
-  return rest ? rest.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean) : [placeholder.about]
 }
 
 // Name box and section box (joined by a notch, if headerStyle.notch). Work,
@@ -157,9 +147,13 @@ function Information() {
 
   return <section className="ns-info" aria-label="Information">
     <div className="ns-band" id="about"><h2>{siteName}</h2><h2>About</h2></div>
-    <div className="ns-cols"><p className="ns-cols-about">{placeholder.about}</p></div>
+    <div className="ns-cols">
+      <div className="ns-cols-about">
+        {aboutParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
+    </div>
     <div className="ns-band" id="trustees"><h2>Trustees</h2></div>
-    <div className="ns-cols"><p>{placeholder.line}.</p></div>
+    <div className="ns-cols"><p>Trustee details to come.</p></div>
     <div className="ns-band" id="contact"><h2>Contact</h2></div>
     {channels.length
       ? <>
@@ -171,6 +165,6 @@ function Information() {
           {channels.map((channel) => <li key={channel.name}><a className="ns-pill" href={channel.href} {...(channel.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{channel.label}</a></li>)}
         </ul>
       </>
-      : <p className="ns-flow">{placeholder.line}.</p>}
+      : <p className="ns-flow">Contact details to come.</p>}
   </section>
 }
