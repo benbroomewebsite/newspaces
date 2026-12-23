@@ -58,6 +58,14 @@ GitHub Actions runs the tests, type check and production build on pushes and PRs
 - `docs/project-audit.md`: clone comparison and decisions about inherited files.
 - `docs/next-steps.md`: meeting prompts and future media setup.
 
+## Package updates
+
+Dependabot proposes updates every Monday. Minor and patch versions come as one
+pull request, which `.github/workflows/merge-dependabot.yml` merges once the
+checks pass; pushing to `main` publishes the site on Vercel. Major versions wait
+for someone to merge them. "Check site" also looks for serious security problems
+every morning and fails if it finds one.
+
 ## Editor and launch
 
 Local editing is available in development. The production editor stays disabled
@@ -66,7 +74,7 @@ unless `NEXT_PUBLIC_KEYSTATIC_STORAGE=github`. Its repository is
 GitHub app and server secrets (`KEYSTATIC_GITHUB_CLIENT_ID`,
 `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`), following the installed
 Keystatic version's setup. Editor branches require review/merge through GitHub;
-there is no inherited automatic merge workflow or deployment configured here.
+only Dependabot updates merge automatically (below).
 
 Drafts default to `noindex`, with all crawling disallowed in `robots.txt`.
 At launch, confirm the public domain, set `NEXT_PUBLIC_SITE_URL`, and set
