@@ -23,6 +23,12 @@ export function Activities({ all, filters }: { all: Card[]; filters: Filter[] })
     const requested = new URLSearchParams(window.location.search).get('filter')
     if (filters.some((entry) => entry.id === requested)) setFilter(requested)
   }, [filters])
+  // The site name and Activities clear the filter as well as the address.
+  useEffect(() => {
+    const reset = () => setFilter(null)
+    window.addEventListener('ns-home', reset)
+    return () => window.removeEventListener('ns-home', reset)
+  }, [])
 
   const choose = (id: string | null) => {
     setFilter(id)

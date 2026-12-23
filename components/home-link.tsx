@@ -14,6 +14,8 @@ export function HomeLink({ className, current, children }: { className?: string;
     if (window.location.pathname !== '/') return
     event.preventDefault()
     if (window.location.hash || window.location.search) window.history.replaceState(null, '', '/')
+    // The front page's filter goes back to all activities (components/activities.tsx).
+    window.dispatchEvent(new Event('ns-home'))
     window.scrollTo(0, 0)
   }}>{children}</Link>
 }
