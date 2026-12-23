@@ -43,8 +43,10 @@ GitHub Actions runs the tests, type check and production build on pushes and PRs
 
 - `app/(site)/`: front page (after the Menil Collection's exhibitions page: the
   activities as a sliding row of photographs, then About, Trustees, Contact),
-  programme pages and project pages. Set in Neue Haas Grotesk;
-  `siteFont` in `lib/site.ts` changes it, and `?font=msmincho` tries Ben's.
+  programme pages and project pages. Set in Neue Haas Grotesk. The activity filter and the
+  typeface trials are archived at the tag
+  `archive/activity-filter-and-font-trial-2026-12`. The contact form
+  (`components/contact.tsx`) does not send yet.
 - Earlier front pages (the slideshow, the text-first page at `/text`, the About
   page at `/bio`) are archived at the git tag `archive/front-pages-2026-11`;
   `git switch --detach archive/front-pages-2026-11` brings them back to look at.

@@ -104,6 +104,11 @@ portfolio's `portfolio.css` and `portfolio-ui.tsx`.
   Ben's grey, with softer photographs (`components/front.tsx`,
   `activities.tsx`, `front.css`). The slideshow, the text-first page and the
   `/bio` About page are archived at the git tag `archive/front-pages-2026-11`.
+- **Now (23 Dec 2026):** the same front page without the "All activities"
+  filter, with a Contact button that opens a form over the blurred page (it
+  does not send yet). Project pages share its name, margins and type sizes.
+  Neue Haas Grotesk is the only typeface. The filter and typeface trials are
+  at the git tag `archive/activity-filter-and-font-trial-2026-12`.
 - **On phones** everything forms one column, with the text above the images.
 - **Font:** Helvetica Neue (Arial on Windows), at the portfolio's sizes. Ben's
   MS Mincho is one setting away (`siteFont` in `lib/site.ts`), or try it with

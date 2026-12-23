@@ -46,8 +46,8 @@ export function ProjectPage({ work }: { work: Work }) {
 
   return <main className={pageClass}>
     <aside className="project-navigation">
-      <Identity tagline={false} />
-      <nav aria-label="Portfolio navigation"><Link href="/" className="index-return">← Back to index</Link></nav>
+      <Identity />
+      <nav aria-label="Site navigation"><Link href="/" className="index-return">← Back to activities</Link></nav>
       <div className="project project-info">
         <header>
           <h1>{work.title}</h1>
@@ -73,7 +73,7 @@ export function ProjectPage({ work }: { work: Work }) {
         <h2><a href={link.href} target="_blank" rel="noreferrer">↳ {link.label}</a></h2>
         <iframe className="article-frame" src={link.href} title={link.label} loading="lazy" referrerPolicy="no-referrer" sandbox={IFRAME_SANDBOX} />
       </section>)}
-      <nav className="project-return-bottom" aria-label="Return to index"><Link href="/" className="index-return">← Back to index</Link></nav>
+      <nav className="project-return-bottom" aria-label="Return to activities"><Link href="/" className="index-return">← Back to activities</Link></nav>
     </section>
   </main>
 }

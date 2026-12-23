@@ -1,7 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { FontTrial } from '@/components/font-trial'
-import { siteDescription, siteFont, siteIndexable, siteName, siteUrl } from '@/lib/site'
+import { siteDescription, siteIndexable, siteName, siteUrl } from '@/lib/site'
 import { contact } from '@/lib/bio'
 import '../globals.css'
 
@@ -47,11 +46,10 @@ export default function RootLayout({
 }>) {
   const organizationSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: siteName, url: siteUrl.toString(), email: contact.email || undefined, sameAs: contact.instagram ? [contact.instagram] : undefined }
   return (
-    <html lang="en" data-font={siteFont}>
+    <html lang="en">
       <body className="antialiased">
-        {siteFont === 'haas' && <link rel="preload" href="/fonts/neue-haas-grotesk-text.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />}
+        <link rel="preload" href="/fonts/neue-haas-grotesk-text.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, '\\u003c') }} />
-        <FontTrial />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

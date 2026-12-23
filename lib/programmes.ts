@@ -3,22 +3,23 @@ import programmeContent from '../content/programmes.json'
 
 // Per programme: `place`, the third line of its caption on the front page;
 // `photograph`, the one photograph that stands for it there (any of its
-// projects'); and optionally `text` and `more`, its description, which
+// projects'); `focus`, the part of it to keep when it is cropped ("50% 12%" is
+// near the top; the middle otherwise); and optionally `text` and `more`, its description, which
 // otherwise comes from its single project.
 // An entry with `upcoming` is an activity still to come, with no projects yet:
 // the front page shows it last, with `name`, `when` and `place` over a placeholder.
-type Copy = { place?: string; photograph?: string; text?: string; more?: string[]; upcoming?: boolean; name?: string; when?: string }
+type Copy = { place?: string; photograph?: string; focus?: string; text?: string; more?: string[]; upcoming?: boolean; name?: string; when?: string }
 const copy: Record<string, Copy | undefined> = programmeContent
 
 // The New Spaces programmes, in the order the front page shows them. A project
 // joins one through its Programme field in the editor. Keep the names in step
 // with scripts/build-works.mjs and keystatic.config.ts.
-// `until` carries a programme's years past its last project here (Artist
+// `since` and `until` carry a programme's years beyond its projects here (Rooms of Neighbours began in 2025; Artist
 // Grant: the 2026 winners are announced but not yet added).
-const definitions: { name: ProgrammeName; id: string; until?: string }[] = [
+const definitions: { name: ProgrammeName; id: string; since?: string; until?: string }[] = [
   { name: 'Artist Membership', id: 'artist-membership' },
   { name: 'Artist Grant', id: 'artist-grant', until: '2026' },
-  { name: 'Rooms of Neighbours', id: 'rooms-of-neighbours' },
+  { name: 'Rooms of Neighbours', id: 'rooms-of-neighbours', since: '2025' },
   { name: 'Performance By', id: 'performance-by' },
 ]
 
@@ -38,15 +39,16 @@ export type Programme = {
   place: string
   /** The photograph that stands for it on the front page. */
   photograph?: string
+  focus?: string
 }
 
 export const coverOf = (work: Work) => work.featuredImage || work.images[0]?.src
 
 const firstSentence = (text: string) => text.match(/^[^\n]+?[.!?](?=\s|$)/)?.[0] ?? ''
 
-export const programmes: Programme[] = definitions.map(({ name, id, until }) => {
+export const programmes: Programme[] = definitions.map(({ name, id, since, until }) => {
   const members = works.filter((work) => work.programme === name)
-  const years = [...new Set([...members.map((work) => String(work.year)), ...(until ? [until] : [])])].sort()
+  const years = [...new Set([...members.map((work) => String(work.year)), ...(since ? [since] : []), ...(until ? [until] : [])])].sort()
   const single = members.length === 1 ? members[0] : undefined
   const description = single?.description.trim() ?? ''
   const lead = firstSentence(description)
@@ -62,10 +64,18 @@ export const programmes: Programme[] = definitions.map(({ name, id, until }) => 
     href: single ? `/work/${single.slug}` : `/programmes/${id}`,
     place: copy[id]?.place ?? single?.publication ?? '',
     photograph: copy[id]?.photograph ?? members.map(coverOf).find(Boolean),
+    focus: copy[id]?.focus,
   }
 }).filter((programme) => programme.works.length > 0)
 
 export const programmeById = (id: string | null) => programmes.find((programme) => programme.id === id)
+
+// A project without a text of its own, alone in its programme, shows the programme's.
+export function descriptionOf(work: Work) {
+  if (work.description.trim()) return work.description
+  const programme = programmes.find((entry) => entry.works.length === 1 && entry.works[0].slug === work.slug)
+  return programme ? [programme.text, ...programme.more].filter(Boolean).join('\n\n') : ''
+}
 
 export const upcoming = Object.entries(copy).flatMap(([id, entry]) =>
   entry?.upcoming && entry.name ? [{ id, name: entry.name, when: entry.when ?? '', place: entry.place ?? '' }] : [])

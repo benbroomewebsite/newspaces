@@ -6,8 +6,7 @@
  *    middle, their feet 2.5% of the height above its foot; so each is as wide
  *    as that height allows (never wider than four to the width);
  *  - the three-line caption above each, starting ~43% down;
- *  - the name at the left; the sections, and the filter ~14% down, over the
- *    third photograph.
+ *  - the name at the left; the sections over the third photograph.
  * On Ben's grey, in Neue Haas Grotesk.
  */
 html:has(.fp), body:has(.fp) { height: auto; overflow: visible; }
@@ -16,30 +15,8 @@ html:has(.fp) { scrollbar-gutter: stable; }
 body:has(.fp) { container-type: inline-size; }
 
 .fp {
-  /* Every measure is the reference scaled to the page's width: one --fp-u is
-     a pixel of the reference, a 960px window whose four photographs (227 wide)
-     and their margins (15 at the sides and under the photographs, 7 between)
-     make 959. So the edge, the foot and the gaps always keep its proportions. */
-  --fp-u: calc(100cqw / 959);
-  --fp-margin: calc(15 * var(--fp-u));
-  --fp-gap: calc(7 * var(--fp-u));
-  --fp-foot: calc(15 * var(--fp-u));               /* under the photographs */
-  /* The first screen's type keeps the reference's proportions to the
-     photographs: one --fp-u is a pixel of the reference, where a photograph is
-     227px wide. Sizes here are for a grotesk like Menil's (Neue Haas) or
-     Ben's MS Mincho, whose letters run about as wide; Simon, much wider, has
-     its own below. Never smaller than is comfortable to read. */
-  --fp-name: max(14px, calc(14 * var(--fp-u)));
-  --fp-nav: max(12px, calc(11.5 * var(--fp-u)));
-  --fp-caption: max(10px, calc(8.2 * var(--fp-u)));
-  --fp-caption-line: max(14px, calc(12 * var(--fp-u)));
-  --fp-strong: 500;
-  --fp-text: clamp(13px, 1.17vw, 20px);           /* labels and text further down */
-  --fp-large: clamp(21px, 2.25vw, 40px);          /* the mission and the trustees */
-  --fp-grey: #8a8a8a;
-  --fp-ink: #1a1a1a;
   /* Four photographs across the width, as in the reference, so the third
-     column (the sections and the filter) starts at the middle of the page. */
+     column (the sections) starts at the middle of the page. */
   --fp-col: calc(227 * var(--fp-u));
   /* Their height: from the middle of the window down to the foot, kept
      between square and 4:5. On the reference's window this is exactly 4:5; a
@@ -48,29 +25,19 @@ body:has(.fp) { container-type: inline-size; }
   --fp-tall: clamp(var(--fp-col), calc(50svh - var(--fp-foot)), calc(var(--fp-col) * 1.25));
   background: var(--paper);
   color: var(--fp-ink);
-  font-family: var(--site-stack);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
 .fp a, .fp button { cursor: pointer; }
 .fp :focus-visible { outline: 1px solid var(--fp-ink); outline-offset: 2px; }
 
-/* The first screen is exactly the window: header at the top, the filter ~14%
-   down, the row standing on the foot. */
+/* The first screen is exactly the window: header at the top, the row standing on the foot. */
 .fp-first { position: relative; height: 100svh; min-height: 480px; }
 
 /* The header's columns are the photographs', so the sections sit over the third. */
-.fp-head { display: grid; grid-template-columns: repeat(3, var(--fp-col)) minmax(0, 1fr); column-gap: var(--fp-gap); align-items: baseline; margin-inline: var(--fp-margin); padding-top: calc(9.3 * var(--fp-u)); }
+.fp-head { display: grid; grid-template-columns: repeat(3, var(--fp-col)) minmax(0, 1fr); column-gap: var(--fp-gap); align-items: baseline; margin-inline: var(--fp-margin); padding-top: var(--fp-top); }
 .fp-name { grid-column: 1; font-size: var(--fp-name); font-weight: var(--fp-strong); line-height: 1.2; white-space: nowrap; }
 .fp-nav { grid-column: 3 / -1; display: flex; flex-wrap: wrap; column-gap: calc(38 * var(--fp-u)); font-size: var(--fp-nav); line-height: 1.2; }
-
-.fp-filter { position: absolute; z-index: 5; top: calc(76.5 * var(--fp-u)); left: calc(var(--fp-margin) + 2 * (var(--fp-col) + var(--fp-gap))); font-size: var(--fp-nav); line-height: 1.2; }
-.fp-filter button { display: inline-flex; align-items: center; gap: .9em; padding: 0; background: none; color: var(--fp-grey); text-align: left; white-space: nowrap; }
-.fp-chevron { width: .75em; height: .45em; fill: none; stroke: currentColor; stroke-width: 1.2; }
-/* The choices simply appear beneath, as a plain list on the page's grey. */
-.fp-filter ul { position: absolute; top: 100%; margin: 0; padding: .7em 0 0; list-style: none; background: var(--paper); }
-.fp-filter li button { padding: .15em 0; }
-.fp-filter li button[aria-current] { color: var(--fp-ink); }
 
 /* The row: one photograph's width per card, sliding sideways past the right margin. */
 .fp-row {
@@ -89,7 +56,7 @@ body:has(.fp) { container-type: inline-size; }
 .fp-row .fp-photo { aspect-ratio: auto; height: var(--fp-tall); }
 /* Photographs: when the site first loads, the first ones appear together once
    all have loaded, with a light Gaussian blur that clears quickly. After that
-   (another filter, coming back to the page) each simply appears when loaded.
+   (coming back to the page) each simply appears when loaded.
    If the script never runs, all appear after three seconds. */
 .fp-photo img { object-fit: cover; opacity: 0; animation: fp-show 0s 3s forwards; }
 @keyframes fp-show { to { opacity: 1; } }
@@ -115,45 +82,34 @@ body:has(.fp) { container-type: inline-size; }
 
 @media (hover: hover) {
   .fp-nav a:hover, .fp-name:hover { color: var(--fp-grey); }
-  .fp-filter button:hover { color: var(--fp-ink); }
   .fp-card:hover .fp-caption span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fp-row[data-intro][data-ready] img[data-loaded] { animation: none; }
 }
 
-/* Simon's letters are .68em wide, so it is set smaller to run as wide as the
-   reference's words. MS Mincho has no bold. */
-:root[data-font="simon"] .fp { --fp-name: max(14px, calc(9.6 * var(--fp-u))); --fp-nav: max(12px, calc(8 * var(--fp-u))); --fp-caption: max(10px, calc(6.5 * var(--fp-u))); --fp-strong: 700; }
-:root[data-font="msmincho"] .fp { --fp-strong: 400; }
-
 /* Tablets: a little over two and a half columns show, so the row reads as sliding. */
 @media (max-width: 900px) {
   /* A little over two and a half photographs show, so the row reads as sliding;
-     the sections and the filter from the middle of the width. */
-  .fp { --fp-u: 1.1px; --fp-margin: 16px; --fp-gap: 8px; --fp-foot: 16px; --fp-col: min(calc((100cqw - 2 * var(--fp-margin)) / 2.6), calc((50svh - var(--fp-foot)) * .8)); }
+     the sections from the middle of the width. */
+  .fp { --fp-col: min(calc((100cqw - 2 * var(--fp-margin)) / 2.6), calc((50svh - var(--fp-foot)) * .8)); }
   .fp-head { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .fp-filter { left: calc(50% + var(--fp-gap) / 2); }
   .fp-statement { grid-column: 2 / -1; }
   .fp-body { grid-column: 2 / -1; }
 }
-/* Phones: the sections under the name, the filter beneath them; photographs
+/* Phones: the sections under the name; photographs
    most of the width, still no higher than the middle. */
 @media (max-width: 700px) {
-  .fp { --fp-margin: 12px; --fp-name: 17px; --fp-nav: 14px; --fp-caption: 11px; --fp-caption-line: 15px; --fp-text: 14px; --fp-u: 1.2px; --fp-large: 20px; --fp-gap: 8px; --fp-foot: 12px; --fp-col: min(64cqw, calc((50svh - var(--fp-foot)) * .8)); }
-  .fp-head { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; }
+  .fp { --fp-col: min(64cqw, calc((50svh - var(--fp-foot)) * .8)); }
+  .fp-head { display: flex; flex-direction: column; gap: 10px; }
   .fp-nav { column-gap: 1.6em; }
-  .fp-filter { top: 108px; left: var(--fp-margin); }
   .fp-section { grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding-top: 88px; }
   .fp-label, .fp-statement, .fp-body { grid-column: 1; grid-row: auto; }
   .fp-contact { padding-top: 72px; }
-  :root[data-font="simon"] .fp { --fp-name: 15px; --fp-nav: 13px; --fp-caption: 10px; --fp-caption-line: 14px; }
 }
 
 /* A programme's page: its projects two to a row, captioned as on the front page. */
 .pg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 48px var(--fp-gap, 10px); margin: 0; padding: 0 0 40px; list-style: none; }
-.programme-page { --fp-caption: 12px; --fp-caption-line: 16px; }
-.programme-page .fp-caption { margin-bottom: 14px; }
 .pg-photo img { opacity: 1; animation: none; }
 @media (hover: hover) {
   .programme-page .fp-card:hover .fp-caption span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }

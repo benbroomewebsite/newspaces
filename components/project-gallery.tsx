@@ -33,7 +33,9 @@ export function ProjectGallery({ work, images, labelled, afterOpening, onOpen }:
     : undefined
 
   const item = (image: WorkImage) => {
-    const picture = <Image src={mediaHref(image.src)} alt={image.alt} width={image.width ?? 1600} height={image.height ?? 1200} sizes="(max-width: 800px) 100vw, 66vw" />
+    const picture = <Image src={mediaHref(image.src)} alt={image.alt} width={image.width ?? 1600} height={image.height ?? 1200} sizes="(max-width: 800px) 100vw, 66vw"
+      // The opening photographs load at once, the rest as they near the screen.
+      loading={images.indexOf(image) < 2 ? 'eager' : 'lazy'} />
     const style = { '--ratio': ratioOf(image) } as CSSProperties
     if (onOpen && !labelled) {
       return <button key={image.src} type="button" className="gallery-item gallery-item-read" style={style} aria-label={`Read ${image.alt}`} onClick={onOpen}>{picture}</button>

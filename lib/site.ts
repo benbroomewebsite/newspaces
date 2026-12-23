@@ -9,9 +9,3 @@ export const siteTagline = 'Art in Underused Space'
 export const siteDescription = 'Exhibitions, performances, talks and artist grants by New Spaces, presenting art in underused space.'
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).toString()
 export const mediaBaseUrl = (process.env.NEXT_PUBLIC_MEDIA_BASE_URL || '').replace(/\/$/, '')
-
-// The typeface for the whole site: 'haas' is Neue Haas Grotesk;
-// 'msmincho' is Ben's; 'simon' is Daniel's monospaced slab; 'helvetica', 'shippori' and 'arial' are the earlier trials (see
-// app/globals.css and components/font-trial.tsx).
-export type SiteFont = 'haas' | 'simon' | 'helvetica' | 'msmincho' | 'shippori' | 'arial'
-export const siteFont: SiteFont = 'haas'

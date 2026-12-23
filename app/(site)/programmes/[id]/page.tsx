@@ -40,12 +40,12 @@ export default async function ProgrammePage({ params }: { params: Promise<{ id: 
   return <main className="project-page project-page-text programme-page">
     <ReturnPosition />
     <aside className="project-navigation">
-      <Identity tagline={false} />
-      <nav aria-label="Site navigation"><Link href="/" className="index-return">← Back to index</Link></nav>
+      <Identity />
+      <nav aria-label="Site navigation"><Link href="/" className="index-return">← Back to activities</Link></nav>
       <div className="project project-info">
         <header>
           <h1>{programme.name}</h1>
-          <p>{[programme.years, programme.place].filter(Boolean).join(' · ')}</p>
+          <p>{[programme.place, programme.years].filter(Boolean).join(' · ')}</p>
         </header>
         <div className="project-copy">
           {[programme.text, ...programme.more].filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

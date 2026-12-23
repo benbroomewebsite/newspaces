@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import { ProjectPage } from '@/components/project'
 import { mediaHref } from '@/lib/media'
 import { absoluteUrl, siteName } from '@/lib/site'
+import { descriptionOf } from '@/lib/programmes'
 import { getWorkByAnySlug, works } from '@/lib/works'
 
 const mediaUrl = (path: string) => {
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!work) return { title: 'Work not found' }
   // The opening of the project's own text, after its type, venue and date.
   const details = [work.type, work.publication, work.date].filter(Boolean).join(' · ')
-  const opening = work.description.replace(/\s+/g, ' ').trim()
+  const opening = descriptionOf(work).replace(/\s+/g, ' ').trim()
   const description = opening ? `${details}. ${opening.length > 150 ? `${opening.slice(0, 150).replace(/\s+\S*$/, '')}…` : opening}` : details
   const url = `/work/${work.slug}`
   return {
@@ -40,11 +41,11 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     name: work.title, url: absoluteUrl(`/work/${work.slug}`),
     creator: { '@type': 'Organization', name: 'New Spaces', url: absoluteUrl('/') },
     dateCreated: work.sortDate ?? (work.year ? String(work.year) : undefined),
-    description: work.description || [work.type, work.publication, work.date].filter(Boolean).join(' · '),
+    description: descriptionOf(work) || [work.type, work.publication, work.date].filter(Boolean).join(' · '),
     image: work.images.map((image) => mediaUrl(image.src)),
   }
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
-    <ProjectPage work={work} />
+    <ProjectPage work={{ ...work, description: descriptionOf(work) }} />
   </>
 }

@@ -1,9 +1,7 @@
-import { siteName, siteTagline } from '@/lib/site'
+import { siteName } from '@/lib/site'
 import { HomeLink } from '@/components/home-link'
 
-export function Identity({ className = '', tagline = true }: { className?: string; tagline?: boolean }) {
-  return <header className={`identity ${className}`.trim()}>
-    <HomeLink><strong>{siteName}</strong></HomeLink>
-    {tagline && <p>: {siteTagline}</p>}
-  </header>
+// The site name on every page but the front one, set as it is there.
+export function Identity() {
+  return <header className="identity"><HomeLink>{siteName}</HomeLink></header>
 }

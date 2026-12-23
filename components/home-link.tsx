@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import { session } from '@/lib/session'
 
 // The site name: always the front page from the top, never a remembered
-// position (that is what "Back to index" is for). On the front page itself it
+// position (that is what "Back to activities" is for). On the front page itself it
 // scrolls to the top and clears any #section from the address. `current`
 // marks it as the section being shown (Work in the header).
 export function HomeLink({ className, current, children }: { className?: string; current?: boolean; children: ReactNode }) {
@@ -14,8 +14,6 @@ export function HomeLink({ className, current, children }: { className?: string;
     if (window.location.pathname !== '/') return
     event.preventDefault()
     if (window.location.hash || window.location.search) window.history.replaceState(null, '', '/')
-    // The front page's filter goes back to all activities (components/activities.tsx).
-    window.dispatchEvent(new Event('ns-home'))
     window.scrollTo(0, 0)
   }}>{children}</Link>
 }
