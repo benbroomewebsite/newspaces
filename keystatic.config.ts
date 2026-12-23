@@ -105,14 +105,12 @@ export default config({
   },
   singletons: {
     site: singleton({
-      label: 'Bio and contact',
+      label: 'About, trustees and contact',
       path: 'content/site',
       format: { data: 'json' },
       schema: {
-        bio: fields.text({ label: 'Bio', description: 'Shown on the Bio page. Leave a blank line between paragraphs.', multiline: true }),
-        portrait: fields.image({ label: 'About image', description: 'Optional image for the About page.', directory: 'public/uploads/bio', publicPath: '/uploads/bio/' }),
-        portraitAlt: fields.text({ label: 'Portrait description', defaultValue: 'New Spaces' }),
-        portraitCredit: fields.text({ label: 'Photo credit' }),
+        bio: fields.text({ label: 'About', description: 'Shown under About on the front page: the first paragraph large, the rest beneath it. Leave a blank line between paragraphs.', multiline: true }),
+        trustees: fields.text({ label: 'Trustees', description: 'One name per line.', multiline: true }),
         email: fields.text({ label: 'Email address' }),
         instagram: fields.text({ label: 'Instagram address', description: 'The full address, starting https://' }),
       },

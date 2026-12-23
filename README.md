@@ -41,8 +41,14 @@ GitHub Actions runs the tests, type check and production build on pushes and PRs
 
 ## Project map
 
-- `app/(site)/`: front page (a slideshow of the programmes, then About, Trustees, Contact),
-  the text-first front page Ben chose (`/text`, to replace it), programme pages, About (`/bio` retained for compatibility), project pages.
+- `app/(site)/`: front page (after the Menil Collection's exhibitions page: the
+  activities as a sliding row of photographs, then About, Trustees, Contact),
+  programme pages and project pages. Set in Neue Haas Grotesk;
+  `siteFont` in `lib/site.ts` changes it, and `?font=msmincho` tries Ben's.
+- Earlier front pages (the slideshow, the text-first page at `/text`, the About
+  page at `/bio`) are archived at the git tag `archive/front-pages-2026-11`;
+  `git switch --detach archive/front-pages-2026-11` brings them back to look at.
+  `/bio` and `/text` now redirect to the front page.
 - `components/`: index, project galleries, image/PDF readers, editor image organiser.
 - `content/`: editable text and projects; `public/uploads/`: local media.
 - `lib/`: content normalisation, gallery rules, media resolution and site metadata.

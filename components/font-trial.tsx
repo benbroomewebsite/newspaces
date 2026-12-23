@@ -3,10 +3,10 @@
 import { useEffect } from 'react'
 import { session } from '@/lib/session'
 
-// Typeface trial: add ?font=helvetica, ?font=msmincho, ?font=shippori or
+// Typeface trial: add ?font=haas, ?font=simon, ?font=helvetica, ?font=msmincho, ?font=shippori or
 // ?font=arial to any URL. The choice is remembered for the rest of the browser
 // session; the site's own choice is siteFont in lib/site.ts.
-const fonts = ['helvetica', 'msmincho', 'shippori', 'arial']
+const fonts = ['haas', 'simon', 'helvetica', 'msmincho', 'shippori', 'arial']
 
 export function FontTrial() {
   useEffect(() => {

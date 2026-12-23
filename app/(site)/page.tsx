@@ -1,5 +1,5 @@
-import { TextHome } from '@/components/home'
+import { FrontPage } from '@/components/front'
 
 export default function Page() {
-  return <TextHome />
+  return <FrontPage />
 }

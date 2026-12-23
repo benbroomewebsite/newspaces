@@ -95,6 +95,15 @@ portfolio's `portfolio.css` and `portfolio-ui.tsx`.
   It is built for a fifth programme. **Next:** move it to `/` and delete the
   slideshow (`components/slideshow.tsx`). **Open:** whether Trustees gets its
   own page.
+- **Now (15 Dec 2026):** the front page follows the Menil Collection's
+  exhibitions page, at its measurements: the name, then Activities, About and
+  Trustees from the third of four columns; an "All activities" filter under
+  them; one upright photograph per programme, a three-line caption above each,
+  in a row on the foot of the first screen that slides sideways; then About
+  (the deck's mission statement), Trustees and Contact. It is in Simon, on
+  Ben's grey, with softer photographs (`components/front.tsx`,
+  `activities.tsx`, `front.css`). The slideshow, the text-first page and the
+  `/bio` About page are archived at the git tag `archive/front-pages-2026-11`.
 - **On phones** everything forms one column, with the text above the images.
 - **Font:** Helvetica Neue (Arial on Windows), at the portfolio's sizes. Ben's
   MS Mincho is one setting away (`siteFont` in `lib/site.ts`), or try it with

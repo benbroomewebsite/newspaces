@@ -49,6 +49,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-font={siteFont}>
       <body className="antialiased">
+        {siteFont === 'haas' && <link rel="preload" href="/fonts/neue-haas-grotesk-text.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, '\\u003c') }} />
         <FontTrial />
         {children}

@@ -1,20 +1,37 @@
 {
   "artist-membership": {
-    "text": "A London project that shares gallery membership cards among artists.",
+    "place": "London",
+    "photograph": "/work/exhibition-artistmembershipproject/002.png",
+    "text": "Artist Membership Project shares membership cards for nine London institutions among artists, stashed in lock boxes secured to fencing or bike racks near each venue.",
     "more": [
-      "Artists can use the shared memberships to visit gallery exhibitions. The project page brings together photographs from 2025 and links to The Guardian’s coverage."
+      "The location of the boxes and their combination codes are shared through a WhatsApp group, with instructions for using and returning the cards."
     ]
   },
   "artist-grant": {
-    "text": "Artist Grant supports artists working across photography, film, sculpture, music and performance.",
+    "place": "Worldwide",
+    "photograph": "/work/artist-grant-2024/image-processing20241127-2-318gdw-d5a40254138a.jpg",
+    "text": "Artist Grant is a yearly programme providing unrestricted financial support to artists worldwide.",
     "more": [
-      "The archive brings together the judging panels and recipients from the 2021 to 2024 editions. It includes Hillario Reyes’s work across sound, installation and cinema, Andina Marie Osorio’s photographs and installations about family and domestic space, and Rat Section’s collaborative music and performance."
+      "It is designed to have as few barriers to entry as possible: open to anyone who considers themselves as having a fine art practice, including painters, sculptors, video artists, performance artists, installation artists, sound artists and photographers. Applicants need no formal training or education to apply."
     ]
   },
+  "rooms-of-neighbours": {
+    "place": "Clifton Crescent, London",
+    "photograph": "/work/rooms-of-neighbours/024-aed2240614e2.webp"
+  },
   "performance-by": {
-    "text": "An ongoing series presenting live music and performance art in underused public spaces.",
+    "place": "Public spaces, London",
+    "photograph": "/work/slauson-malone-1-2025/007.jpg",
+    "text": "Performance By is an iterative series of live performances in underutilised public spaces, showcasing artists and musicians defining new methodologies, approaches and genres within sound and choreography.",
     "more": [
-      "The performances take place across London, from park bandstands to Crystal Palace Bowl and the Marble Arch Pit. The archive includes Slauson Malone 1 at Ruskin Park Bandstand, Klein & The Twins at Crystal Palace Bowl, and YHWH Nailgun at Marble Arch Pit."
+      "The shows are un-ticketed and always free. Defined by its nomadic nature, the programme makes use of accessible public spaces, encouraging discovery and opening up music and performance typically obstructed by gallery walls, guest lists and ticket prices.",
+      "It provides the framework, space and resources for artists to experiment freely, engaging both their existing communities and new audiences."
     ]
+  },
+  "cartwright-gardens": {
+    "upcoming": true,
+    "name": "Cartwright Gardens",
+    "when": "Opening April 2027",
+    "place": "King’s Cross, London"
   }
 }

@@ -1,42 +1,25 @@
 import { type ProgrammeName, type Work, works } from './works'
 import programmeContent from '../content/programmes.json'
 
-const copy: Record<string, { text: string; more: string[] } | undefined> = programmeContent
+// Per programme: `place`, the third line of its caption on the front page;
+// `photograph`, the one photograph that stands for it there (any of its
+// projects'); and optionally `text` and `more`, its description, which
+// otherwise comes from its single project.
+// An entry with `upcoming` is an activity still to come, with no projects yet:
+// the front page shows it last, with `name`, `when` and `place` over a placeholder.
+type Copy = { place?: string; photograph?: string; text?: string; more?: string[]; upcoming?: boolean; name?: string; when?: string }
+const copy: Record<string, Copy | undefined> = programmeContent
 
 // The New Spaces programmes, in the order the front page shows them. A project
 // joins one through its Programme field in the editor. Keep the names in step
 // with scripts/build-works.mjs and keystatic.config.ts.
-// `photographs` picks the photographs the front page slideshow takes turns
-// showing for a programme (from any of its projects). Without it, a programme
-// of several projects shows one from each project, a single project its cover.
 // `until` carries a programme's years past its last project here (Artist
 // Grant: the 2026 winners are announced but not yet added).
-const definitions: { name: ProgrammeName; id: string; photographs?: string[]; until?: string }[] = [
+const definitions: { name: ProgrammeName; id: string; until?: string }[] = [
   { name: 'Artist Membership', id: 'artist-membership' },
-  // One per year: the stilt walker at night (2021), the painted figures (2022),
-  // the studio (2023), the carved bed (2024).
-  { name: 'Artist Grant', id: 'artist-grant', until: '2026', photographs: [
-    '/work/artistgrant-2021grant/002.jpg',
-    '/work/artistgrant-2022grant/001.jpg',
-    '/work/artist-grant-2023/andina-1f60b61e78c8.jpg',
-    '/work/artist-grant-2024/mg-9750-d7e86435d7ae.jpg',
-  ] },
-  // The works outdoors: the red frame in the garden and the table-tennis tables.
-  { name: 'Rooms of Neighbours', id: 'rooms-of-neighbours', photographs: [
-    '/work/rooms-of-neighbours/036-c5eb315bf9b2.webp',
-    '/work/rooms-of-neighbours/007-66d940354f8c.webp',
-    '/work/rooms-of-neighbours/016-ae3654fffd91.webp',
-    '/work/rooms-of-neighbours/041-6a36fcea35ef.webp',
-  ] },
-  { name: 'Performance By', id: 'performance-by', photographs: [
-    // YHWH Nailgun: the pit from above, wide from above, the crowd from above.
-    '/work/yhwh-nailgun-marble-arch-pit/031-577495eca847.webp',
-    '/work/yhwh-nailgun-marble-arch-pit/020-ef448e9e2c2b.webp',
-    '/work/yhwh-nailgun-marble-arch-pit/028-2601675aa994.webp',
-    // Klein & The Twins: the bowl over the water, the lake.
-    '/work/klein/001.jpg',
-    '/work/klein/015.jpg',
-  ] },
+  { name: 'Artist Grant', id: 'artist-grant', until: '2026' },
+  { name: 'Rooms of Neighbours', id: 'rooms-of-neighbours' },
+  { name: 'Performance By', id: 'performance-by' },
 ]
 
 export type Programme = {
@@ -51,15 +34,17 @@ export type Programme = {
   cover?: string
   /** A programme of a single project opens that project; one of several has its own page. */
   href: string
-  /** Chosen photographs for the front page slideshow (see the definitions). */
-  photographs: string[]
+  /** Where it happens, for its caption on the front page. */
+  place: string
+  /** The photograph that stands for it on the front page. */
+  photograph?: string
 }
 
 export const coverOf = (work: Work) => work.featuredImage || work.images[0]?.src
 
 const firstSentence = (text: string) => text.match(/^[^\n]+?[.!?](?=\s|$)/)?.[0] ?? ''
 
-export const programmes: Programme[] = definitions.map(({ name, id, photographs = [], until }) => {
+export const programmes: Programme[] = definitions.map(({ name, id, until }) => {
   const members = works.filter((work) => work.programme === name)
   const years = [...new Set([...members.map((work) => String(work.year)), ...(until ? [until] : [])])].sort()
   const single = members.length === 1 ? members[0] : undefined
@@ -75,8 +60,12 @@ export const programmes: Programme[] = definitions.map(({ name, id, photographs 
     // Works arrive newest first, so the cover comes from the latest project.
     cover: members.map(coverOf).find(Boolean),
     href: single ? `/work/${single.slug}` : `/programmes/${id}`,
-    photographs,
+    place: copy[id]?.place ?? single?.publication ?? '',
+    photograph: copy[id]?.photograph ?? members.map(coverOf).find(Boolean),
   }
 }).filter((programme) => programme.works.length > 0)
 
 export const programmeById = (id: string | null) => programmes.find((programme) => programme.id === id)
+
+export const upcoming = Object.entries(copy).flatMap(([id, entry]) =>
+  entry?.upcoming && entry.name ? [{ id, name: entry.name, when: entry.when ?? '', place: entry.place ?? '' }] : [])

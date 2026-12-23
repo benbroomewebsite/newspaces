@@ -4,16 +4,14 @@ import siteData from './generated/site.json'
 // schema from the fields present in one particular version of the JSON file.
 type SiteContent = {
   bio: string
+  trustees?: string
   email: string
   instagram: string
-  portrait?: string | null
-  portraitAlt?: string | null
-  portraitCredit?: string | null
 }
 
 const site: SiteContent = siteData
 
-// Edited at /keystatic under Bio and contact.
+// Edited at /keystatic under Bio and contact: About, Trustees and Contact on the front page.
 export const aboutParagraphs = site.bio.split(/\n\n+/).map((paragraph) => paragraph.trim()).filter(Boolean)
+export const trustees = (site.trustees ?? '').split('\n').map((name) => name.trim()).filter(Boolean)
 export const contact = { email: site.email, instagram: site.instagram }
-export const portrait = site.portrait ? { src: site.portrait, alt: site.portraitAlt || 'New Spaces', credit: site.portraitCredit } : null
