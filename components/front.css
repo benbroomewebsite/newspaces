@@ -87,9 +87,6 @@ body:has(.fp) { container-type: inline-size; }
   .fp-nav a:hover, .fp-name:hover { color: var(--fp-grey); }
   .fp-card:hover .fp-caption span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fp-row[data-intro][data-ready] img[data-loaded] { animation: none; }
-}
 
 /* Tablets: a little over two and a half columns show, so the row reads as sliding. */
 @media (max-width: 900px) {
@@ -100,15 +97,25 @@ body:has(.fp) { container-type: inline-size; }
   .fp-statement { grid-column: 2 / -1; }
   .fp-body { grid-column: 2 / -1; }
 }
-/* Phones: the sections under the name; photographs
-   most of the width, still no higher than the middle. */
+/* Phones: the sections under the name, then the activities one under another
+   down the page, the full width, as far below the sections as the name is from
+   the top. */
 @media (max-width: 700px) {
-  .fp { --fp-col: min(64cqw, calc((50svh - var(--fp-foot)) * .8)); }
+  .fp-first { height: auto; min-height: 0; }
+  .fp-row { position: static; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding-top: var(--fp-margin); overflow: visible; }
+  .fp-row .fp-photo { height: auto; aspect-ratio: 4 / 5; }
+  .fp-row .fp-placeholder { aspect-ratio: 3 / 2; }
+  /* Each comes into focus when loaded, without waiting for those further down. */
+  .fp-row[data-intro] img[data-loaded] { opacity: 1; animation: fp-focus .22s ease-out both; }
   .fp-head { display: flex; flex-direction: column; gap: 10px; }
   .fp-nav { column-gap: 1.6em; }
   .fp-section { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding-top: 72px; }
   .fp-label, .fp-statement, .fp-body { grid-column: 1; grid-row: auto; }
   .fp-contact { padding-top: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-row[data-intro] img[data-loaded], .fp-row[data-intro][data-ready] img[data-loaded] { animation: none; }
 }
 
 /* A programme's page: its projects two to a row, captioned as on the front page. */

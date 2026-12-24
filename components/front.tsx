@@ -13,14 +13,14 @@ import './front.css'
 // page: the name at the left and the sections from the third of four columns;
 // and, resting on the foot of the first screen, a row of portrait photographs one column wide
 // with a three-line caption above each, sliding sideways when there are more
-// than fit. Below: about, trustees and, last, contact.
+// than fit (on a phone they run down the page). Below: about, trustees and, last, contact.
 export function FrontPage() {
   const cards: Card[] = [...programmes.map((programme) => {
     const image = programme.works.flatMap((work) => work.images).find((entry) => entry.src === programme.photograph)
     return {
       key: programme.id, href: programme.href, lines: [programme.name, programme.years, programme.place],
       src: programme.photograph ? mediaHref(programme.photograph) : undefined, alt: image?.alt || programme.name, focus: programme.focus,
-      sizes: coverSizes({ phone: 64, tablet: 38, desktop: 25 }, image),
+      sizes: coverSizes({ phone: 75, tablet: 38, desktop: 25 }, image),
     }
   }),
   // Activities still to come (Cartwright Gardens), last, over a placeholder.
