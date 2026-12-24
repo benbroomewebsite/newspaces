@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import { ProjectPage } from '@/components/project'
 import { mediaHref } from '@/lib/media'
 import { absoluteUrl, siteName } from '@/lib/site'
-import { descriptionOf } from '@/lib/programmes'
+import { backFrom, descriptionOf } from '@/lib/programmes'
 import { getWorkByAnySlug, works } from '@/lib/works'
 
 const mediaUrl = (path: string) => {
@@ -46,6 +46,6 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   }
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
-    <ProjectPage work={{ ...work, description: descriptionOf(work) }} />
+    <ProjectPage work={{ ...work, description: descriptionOf(work) }} back={backFrom(work)} />
   </>
 }

@@ -26,8 +26,9 @@ function longDate(work: Work) {
 }
 
 // A project page: title, text and links in a narrow left column; the gallery,
-// videos, a document or the publication's own page fill the rest.
-export function ProjectPage({ work }: { work: Work }) {
+// videos, a document or the publication's own page fill the rest. `back` is the
+// page one level up: its programme's, or the front page.
+export function ProjectPage({ work, back }: { work: Work; back: { href: string; label: string } }) {
   const view = projectView(work)
   const { documents } = view
   const images = useRandomOrder(work.images, work.imageOrder !== 'manual').filter((image) => !isPdfPage(image))
@@ -47,7 +48,7 @@ export function ProjectPage({ work }: { work: Work }) {
   return <main className={pageClass}>
     <aside className="project-navigation">
       <Identity />
-      <nav aria-label="Site navigation"><Link href="/" className="index-return">← Back to activities</Link></nav>
+      <nav aria-label="Site navigation"><Link href={back.href} className="index-return">← Back to {back.label}</Link></nav>
       <div className="project project-info">
         <header>
           <h1>{work.title}</h1>
@@ -73,7 +74,7 @@ export function ProjectPage({ work }: { work: Work }) {
         <h2><a href={link.href} target="_blank" rel="noreferrer">↳ {link.label}</a></h2>
         <iframe className="article-frame" src={link.href} title={link.label} loading="lazy" referrerPolicy="no-referrer" sandbox={IFRAME_SANDBOX} />
       </section>)}
-      <nav className="project-return-bottom" aria-label="Return to activities"><Link href="/" className="index-return">← Back to activities</Link></nav>
+      <nav className="project-return-bottom" aria-label={`Return to ${back.label}`}><Link href={back.href} className="index-return">← Back to {back.label}</Link></nav>
     </section>
   </main>
 }

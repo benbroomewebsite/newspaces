@@ -70,6 +70,13 @@ export const programmes: Programme[] = definitions.map(({ name, id, since, until
 
 export const programmeById = (id: string | null) => programmes.find((programme) => programme.id === id)
 
+// One level up from a project: its programme's page, where its other projects
+// are, or the front page for a programme of a single project (or none).
+export function backFrom(work: Work) {
+  const programme = programmes.find((entry) => entry.works.length > 1 && entry.name === work.programme)
+  return programme ? { href: programme.href, label: programme.name } : { href: '/', label: 'activities' }
+}
+
 // A project without a text of its own, alone in its programme, shows the programme's.
 export function descriptionOf(work: Work) {
   if (work.description.trim()) return work.description
