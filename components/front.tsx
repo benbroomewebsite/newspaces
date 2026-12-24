@@ -75,7 +75,7 @@ function Information() {
       <h2 className="fp-label" id="contact-title">Contact</h2>
       <div className="fp-body">
         {channels.map((channel) => <span key={channel.href}><a href={channel.href} {...(channel.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{channel.label}</a><br /></span>)}
-        <Contact className="contact-write">Send a message</Contact>
+        <Contact className="contact-write">Get in touch</Contact>
       </div>
     </section>
   </div>
