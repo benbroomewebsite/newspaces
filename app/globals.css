@@ -6,30 +6,34 @@
 @font-face { font-family: 'Site Arrows'; src: local('Arial'); unicode-range: U+2190-21FF; }
 :root { --site-font: 'Neue Haas Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; --site-stack: 'Site Arrows', var(--site-font); --site-weight: 400; --site-size: 15px; }
 /* The measures every page shares, so the name, margins and type stay put from
-   the front page to a project. --fp-u is a pixel of the reference (a 960px
-   window: four photographs 227 wide, 15 at the edges, 7 between, make 959),
-   scaled to the page. Sizes are never smaller than is comfortable to read. */
+   the front page to a project. --fp-u is a pixel of the reference (a 959px
+   window) scaled to the window: its full width, scrollbar included, because
+   only the front page has a scrollbar and the name must not move between pages.
+   Four sizes of type: the name, the sections, the text (captions, labels and
+   all running text alike) and the large statements. */
 .fp, .project-page, .not-found {
-  --fp-u: calc(100cqw / 959);
-  --fp-margin: calc(15 * var(--fp-u));
-  --fp-gap: calc(7 * var(--fp-u));
-  --fp-foot: calc(15 * var(--fp-u));               /* under the photographs */
-  --fp-top: calc(9.3 * var(--fp-u));               /* above the name */
-  --fp-name: max(14px, calc(14 * var(--fp-u)));
-  --fp-nav: max(12px, calc(11.5 * var(--fp-u)));
-  --fp-caption: max(10px, calc(8.2 * var(--fp-u)));
-  --fp-caption-line: max(14px, calc(12 * var(--fp-u)));
+  --fp-u: calc(100vw / 959);
+  --fp-margin: calc(13.5 * var(--fp-u));
+  --fp-gap: calc(6.5 * var(--fp-u));
+  --fp-foot: var(--fp-margin);                     /* under the photographs */
+  --fp-name: clamp(14px, calc(12.6 * var(--fp-u)), 27px);
+  --fp-nav: clamp(13px, calc(10.4 * var(--fp-u)), 22px);
+  --fp-text: clamp(13px, calc(8.3 * var(--fp-u)), 19px);
+  --fp-large: clamp(19px, calc(19 * var(--fp-u)), 36px);
+  --fp-caption: var(--fp-text);
+  --fp-caption-line: calc(1.35 * var(--fp-text));
+  /* Above the name's line, so that its capitals start as far from the top as
+     from the side (Neue Haas leaves .24 of the size above them). */
+  --fp-top: calc(var(--fp-margin) - .24 * var(--fp-name));
   --fp-strong: 500;
-  --fp-text: clamp(13px, 1.17vw, 20px);           /* labels and running text */
-  --fp-large: clamp(21px, 2.25vw, 40px);          /* the mission and the trustees */
   --fp-grey: #8a8a8a;
   --fp-ink: #1a1a1a;
 }
 @media (max-width: 900px) {
-  .fp, .project-page, .not-found { --fp-u: 1.1px; --fp-margin: 16px; --fp-gap: 8px; --fp-foot: 16px; }
+  .fp, .project-page, .not-found { --fp-u: 1.1px; --fp-margin: 16px; --fp-gap: 8px; }
 }
 @media (max-width: 700px) {
-  .fp, .project-page, .not-found { --fp-u: 1.2px; --fp-margin: 12px; --fp-foot: 12px; --fp-top: 14px; --fp-name: 17px; --fp-nav: 14px; --fp-caption: 11px; --fp-caption-line: 15px; --fp-text: 14px; --fp-large: 20px; }
+  .fp, .project-page, .not-found { --fp-margin: 14px; --fp-name: 16px; --fp-nav: 13px; --fp-text: 13px; --fp-large: 18px; }
 }
 /* One text size throughout; spacing steps in multiples of 8px (--gap is the gutter between columns). */
 :root { color-scheme: light; --paper: #eeeeeb; --white: #fff; --ink: #111; --edge: 28px; --top-edge: calc(var(--edge) - (1lh - 1cap) / 2); --gap: 40px; }
@@ -46,7 +50,7 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--ink); outline-o
 .identity > a { display: block; width: fit-content; cursor: pointer; }
 /* Project pages keep the front page's margins, name and text size. The top of
    a photograph lines up with the top of the name's capitals. */
-.project-page, .not-found { --edge: var(--fp-margin); --top-edge: calc(var(--fp-top) + .24 * var(--fp-name)); color: var(--fp-ink); font-size: var(--fp-text); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+.project-page, .not-found { --edge: var(--fp-margin); --top-edge: var(--fp-margin); color: var(--fp-ink); font-size: var(--fp-text); font-synthesis: none; -webkit-font-smoothing: antialiased; }
 /* Navigation links are undecorated until a return link is hovered or focused. */
 .identity > a, .index-return { text-decoration: none; }
 .index-return:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
@@ -83,14 +87,15 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 .contact-dialog[open] { display: grid; place-items: center; }
 .contact-dialog::backdrop { background: transparent; }
 .contact-close { position: fixed; top: var(--fp-top); right: var(--fp-margin); padding: 0 4px; background: transparent; font-size: 28px; line-height: 1; cursor: pointer; }
-.contact-form { display: grid; gap: 24px; width: min(440px, 100vw - 2 * var(--fp-margin)); font-size: max(15px, var(--fp-text)); line-height: 1.3; }
+.contact-form { display: grid; gap: 24px; width: min(440px, 100vw - 2 * var(--fp-margin)); font-size: var(--fp-text); line-height: 1.3; }
 .contact-form h2 { margin: 0; font-size: var(--fp-large); font-weight: 400; line-height: 1.16; }
 .contact-form label { display: grid; gap: 4px; }
-/* 16px, or an iPhone zooms the page when a field is chosen. */
-.contact-form input, .contact-form textarea { width: 100%; padding: 4px 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: max(16px, var(--fp-text)); resize: none; caret-color: currentColor; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 4px 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; resize: none; caret-color: currentColor; }
 /* A chosen field shows only its flashing cursor: no box around it, nor the
    browser's coloured one behind a remembered name or address. */
 .contact-dialog .contact-form :is(input, textarea):focus-visible { outline: none; }
+/* 16px on touchscreens, or an iPhone zooms the page when a field is chosen. */
+@media (pointer: coarse) { .contact-form input, .contact-form textarea { font-size: 16px; } }
 .contact-form input:autofill { -webkit-text-fill-color: currentColor; transition: background-color 99999s; }
 .contact-dialog button:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .contact-send { justify-self: start; padding: 0; background: transparent; cursor: pointer; }
@@ -107,9 +112,11 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 .pdf-status { padding: 16px; margin: 0; }
 .pdf-status a { text-decoration: underline; }
 .project-gallery { display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px; }
+.project-gallery:has(+ .project-return-bottom) { padding-bottom: 0; }
 .gallery-group { display: flex; flex-direction: column; gap: 18px; }
 .gallery-group h2 { margin: 10px 0 0; font: inherit; }
-.gallery-group:first-child h2 { margin-top: 0; }
+/* The first heading level with the name. */
+.gallery-group:first-child h2 { margin-top: -.29em; }
 .project-video { width: 100%; margin: 0 0 18px; }
 .project-video video { display: block; width: 100%; height: auto; }
 .gallery-row > .project-video { width: auto; margin: 0; }
@@ -124,7 +131,7 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 .gallery-row.gallery-row-left { justify-content: flex-start; }
 .gallery-row.gallery-row-right { justify-content: flex-end; }
 .project-page { display: grid; grid-template-columns: minmax(320px, 34%) 1fr; height: 100dvh; }
-.project-navigation { height: 100dvh; overflow-y: auto; scrollbar-width: none; padding: var(--fp-top) 20px 40px var(--edge); }
+.project-navigation { height: 100dvh; overflow-y: auto; scrollbar-width: none; padding: var(--fp-top) 20px var(--edge) var(--edge); }
 .project-navigation::-webkit-scrollbar { display: none; }
 .index-return { display: inline-block; }
 .project-info { margin-top: 48px; }
@@ -134,7 +141,7 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 .project-page-text { grid-template-columns: 1fr 1fr; }
 .project-page-text .project-navigation { padding-right: var(--gap); }
 .project-page-text .project-info .project-copy { max-width: 640px; }
-.project-content { min-width: 0; height: 100dvh; overflow: auto; scrollbar-width: none; padding: var(--top-edge) var(--edge) 26px 10px; }
+.project-content { min-width: 0; height: 100dvh; overflow: auto; scrollbar-width: none; padding: var(--top-edge) var(--edge) var(--edge) 10px; }
 .project-content::-webkit-scrollbar { display: none; }
 .project-page-reading .project-content { display: flex; flex-direction: column; overflow: hidden; }
 .project-content .pdf-pages { padding: 0; }
@@ -174,6 +181,6 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
   .project-page { display: block; height: auto; }
   .project-navigation { height: auto; overflow: visible; padding: var(--fp-top) var(--edge) 0; }
     .project-info { margin-top: 26px; }
-  .project-content { height: auto; overflow: visible; padding: 0 var(--edge) 70px; }
+  .project-content { height: auto; overflow: visible; padding: 0 var(--edge) 24px; }
   .project-info h1 { overflow-wrap: anywhere; }
 }

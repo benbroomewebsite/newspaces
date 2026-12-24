@@ -1,23 +1,26 @@
 /*
  * The front page, following the Menil Collection's exhibitions page as the
  * reference shows it (a 960 x 600 window), in proportion to the window:
- *  - margins 1.56% of the width, photographs 0.83% apart;
+ *  - margins 1.4% of the width on every side, photographs 0.7% apart;
  *  - the photographs 4:5 upright, their tops on the window's horizontal
- *    middle, their feet 2.5% of the height above its foot; so each is as wide
+ *    middle, their feet one margin above its foot; so each is as wide
  *    as that height allows (never wider than four to the width);
  *  - the three-line caption above each, starting ~43% down;
  *  - the name at the left; the sections over the third photograph.
  * On Ben's grey, in Neue Haas Grotesk.
  */
 html:has(.fp), body:has(.fp) { height: auto; overflow: visible; }
-html:has(.fp) { scrollbar-gutter: stable; }
-/* The page's own width (without the scrollbar), for --fp-u below. */
+/* Room is kept for the scrollbar only while the contact form hides it. Kept
+   always, it would be left out of 100vw (--fp-u) here and not on other pages,
+   and the name would change size between them. */
+html:has(.fp .contact-dialog[open]) { scrollbar-gutter: stable; }
+/* The page's own width (without the scrollbar), for the columns below. */
 body:has(.fp) { container-type: inline-size; }
 
 .fp {
   /* Four photographs across the width, as in the reference, so the third
      column (the sections) starts at the middle of the page. */
-  --fp-col: calc(227 * var(--fp-u));
+  --fp-col: calc((100cqw - 2 * var(--fp-margin) - 3 * var(--fp-gap)) / 4);
   /* Their height: from the middle of the window down to the foot, kept
      between square and 4:5. On the reference's window this is exactly 4:5; a
      wide, short screen gets slightly squarer photographs instead of photographs
@@ -37,7 +40,7 @@ body:has(.fp) { container-type: inline-size; }
 /* The header's columns are the photographs', so the sections sit over the third. */
 .fp-head { display: grid; grid-template-columns: repeat(3, var(--fp-col)) minmax(0, 1fr); column-gap: var(--fp-gap); align-items: baseline; margin-inline: var(--fp-margin); padding-top: var(--fp-top); }
 .fp-name { grid-column: 1; font-size: var(--fp-name); font-weight: var(--fp-strong); line-height: 1.2; white-space: nowrap; }
-.fp-nav { grid-column: 3 / -1; display: flex; flex-wrap: wrap; column-gap: calc(38 * var(--fp-u)); font-size: var(--fp-nav); line-height: 1.2; }
+.fp-nav { grid-column: 3 / -1; display: flex; flex-wrap: wrap; column-gap: calc(34 * var(--fp-u)); font-size: var(--fp-nav); line-height: 1.2; }
 
 /* The row: one photograph's width per card, sliding sideways past the right margin. */
 .fp-row {
@@ -68,16 +71,16 @@ body:has(.fp) { container-type: inline-size; }
 
 /* About, trustees, contact: a bold label in the first column, the text from
    the second. The mission and the trustees large, the rest at the text size. */
-.fp-info { padding-bottom: 72px; }
+.fp-info { padding-bottom: var(--fp-margin); }
 .fp-section { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--fp-gap); margin-inline: var(--fp-margin); }
-.fp-section { row-gap: 32px; padding-top: 136px; scroll-margin-top: 0; }
+.fp-section { row-gap: 28px; padding-top: 112px; scroll-margin-top: 0; }
 .fp-label { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: var(--fp-text); font-weight: var(--fp-strong); line-height: 1.2; }
 .fp-statement { grid-column: 2 / -1; max-width: 46ch; margin: -.2em 0 0; font-size: var(--fp-large); line-height: 1.16; text-wrap: pretty; }
 .fp-body { grid-column: 2 / span 2; max-width: 62ch; margin: 0; font-size: var(--fp-text); line-height: 1.4; text-wrap: pretty; }
 .fp-body p { margin: 0; }
 .fp-body p + p { margin-top: 1em; }
 .fp-names { padding: 0; list-style: none; }
-.fp-contact { padding-top: 96px; }
+.fp-contact { padding-top: 80px; }
 .fp-contact a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
 @media (hover: hover) {
@@ -103,13 +106,15 @@ body:has(.fp) { container-type: inline-size; }
   .fp { --fp-col: min(64cqw, calc((50svh - var(--fp-foot)) * .8)); }
   .fp-head { display: flex; flex-direction: column; gap: 10px; }
   .fp-nav { column-gap: 1.6em; }
-  .fp-section { grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding-top: 88px; }
+  .fp-section { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding-top: 72px; }
   .fp-label, .fp-statement, .fp-body { grid-column: 1; grid-row: auto; }
-  .fp-contact { padding-top: 72px; }
+  .fp-contact { padding-top: 56px; }
 }
 
 /* A programme's page: its projects two to a row, captioned as on the front page. */
-.pg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 48px var(--fp-gap, 10px); margin: 0; padding: 0 0 40px; list-style: none; }
+.pg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 48px var(--fp-gap, 10px); margin: 0; padding: 0; list-style: none; }
+/* The first captions level with the name. */
+@media (min-width: 801px) { .pg-grid { margin-top: calc(-.31 * var(--fp-text)); } }
 .pg-photo img { opacity: 1; animation: none; }
 @media (hover: hover) {
   .programme-page .fp-card:hover .fp-caption span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }

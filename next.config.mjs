@@ -26,6 +26,8 @@ const nextConfig = {
     remotePatterns: mediaBase ? ['work', 'originals', 'uploads'].map((folder) => new URL(`${mediaBase}/${folder}/**`)) : [],
     deviceSizes: [640, 1080, 1920],
     imageSizes: [384],
+    // 90 for the photographs that stand for an activity or project, 75 elsewhere.
+    qualities: [75, 90],
     minimumCacheTTL: 60 * 60 * 24 * 31,
   },
   async headers() {

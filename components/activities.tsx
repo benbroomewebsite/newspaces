@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
 // A card without an address is a placeholder (an activity still to come).
-export type Card = { key: string; href?: string; lines: string[]; src?: string; alt: string; focus?: string }
+export type Card = { key: string; href?: string; lines: string[]; src?: string; alt: string; focus?: string; sizes?: string }
 
 // How many photographs at the start of the row come into focus together.
 const TOGETHER = 5
@@ -60,7 +60,7 @@ export function Activities({ cards }: { cards: Card[] }) {
           {card.lines.filter(Boolean).map((line, lineIndex) => <span key={lineIndex}>{line}</span>)}
         </span>
         <span className={card.src ? 'fp-photo' : 'fp-photo fp-placeholder'}>
-          {card.src && <Image src={card.src} alt={card.alt} fill style={card.focus ? { objectPosition: card.focus } : undefined} sizes="(max-width: 700px) 64vw, (max-width: 1024px) 38vw, 25vw"
+          {card.src && <Image src={card.src} alt={card.alt} fill style={card.focus ? { objectPosition: card.focus } : undefined} sizes={card.sizes} quality={90}
             loading={index < TOGETHER ? 'eager' : 'lazy'}
             // One that fails must not keep the others hidden.
             onError={() => { if (index < TOGETHER) setLoaded((count) => count + 1) }}

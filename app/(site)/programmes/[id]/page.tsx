@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Identity } from '@/components/identity'
 import { ReturnPosition } from '@/components/return-position'
+import { coverSizes } from '@/lib/cover-sizes'
 import { mediaHref } from '@/lib/media'
 import { coverOf, programmeById, programmes } from '@/lib/programmes'
 import { absoluteUrl, siteName } from '@/lib/site'
@@ -56,14 +57,15 @@ export default async function ProgrammePage({ params }: { params: Promise<{ id: 
       <ul className="pg-grid">
         {programme.works.map((work, index) => {
           const cover = coverOf(work)
+          const image = work.images.find((entry) => entry.src === cover)
           return <li key={work.slug}>
             <Link className="fp-card" href={`/work/${work.slug}`}>
               <span className="fp-caption">
                 {[work.indexTitle, work.date, work.publication].filter(Boolean).map((line, lineIndex) => <span key={lineIndex}>{line}</span>)}
               </span>
               <span className="fp-photo pg-photo">
-                {cover && <Image src={mediaHref(cover)} alt={work.images.find((image) => image.src === cover)?.alt || work.title} fill
-                  sizes="(max-width: 800px) 50vw, 24vw" loading={index < 4 ? 'eager' : 'lazy'} />}
+                {cover && <Image src={mediaHref(cover)} alt={image?.alt || work.title} fill
+                  sizes={coverSizes({ phone: 50, tablet: 50, desktop: 25 }, image)} quality={90} loading={index < 4 ? 'eager' : 'lazy'} />}
               </span>
             </Link>
           </li>

@@ -1,4 +1,5 @@
 import { aboutParagraphs, contact, trustees } from '@/lib/bio'
+import { coverSizes } from '@/lib/cover-sizes'
 import { mediaHref } from '@/lib/media'
 import { programmes, upcoming } from '@/lib/programmes'
 import { siteName, siteTagline } from '@/lib/site'
@@ -19,6 +20,7 @@ export function FrontPage() {
     return {
       key: programme.id, href: programme.href, lines: [programme.name, programme.years, programme.place],
       src: programme.photograph ? mediaHref(programme.photograph) : undefined, alt: image?.alt || programme.name, focus: programme.focus,
+      sizes: coverSizes({ phone: 64, tablet: 38, desktop: 25 }, image),
     }
   }),
   // Activities still to come (Cartwright Gardens), last, over a placeholder.
