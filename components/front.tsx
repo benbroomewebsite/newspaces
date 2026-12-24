@@ -50,7 +50,7 @@ export function SiteHeader({ current }: { current?: 'activities' }) {
   </header>
 }
 
-// About (the mission large, what follows at the text size), the trustees,
+// About (the mission, then what follows), the trustees,
 // and contact at the very end.
 function Information() {
   const [statement, ...rest] = aboutParagraphs

@@ -9,19 +9,15 @@
    the front page to a project. --fp-u is a pixel of the reference (a 959px
    window) scaled to the window: its full width, scrollbar included, because
    only the front page has a scrollbar and the name must not move between pages.
-   Four sizes of type: the name, the sections, the text (captions, labels and
-   all running text alike) and the large statements. */
+   Two sizes of type on the whole site: the name, and --fp-text for all else. */
 .fp, .project-page, .not-found {
   --fp-u: calc(100vw / 959);
   --fp-margin: calc(13.5 * var(--fp-u));
   --fp-gap: calc(6.5 * var(--fp-u));
   --fp-foot: var(--fp-margin);                     /* under the photographs */
   --fp-name: clamp(14px, calc(12.6 * var(--fp-u)), 27px);
-  --fp-nav: clamp(13px, calc(10.4 * var(--fp-u)), 22px);
   --fp-text: clamp(13px, calc(8.3 * var(--fp-u)), 19px);
-  --fp-large: clamp(19px, calc(19 * var(--fp-u)), 36px);
-  --fp-caption: var(--fp-text);
-  --fp-caption-line: calc(1.35 * var(--fp-text));
+  --fp-line: 1.35;
   /* Above the name's line, so that its capitals start as far from the top as
      from the side (Neue Haas leaves .24 of the size above them). */
   --fp-top: calc(var(--fp-margin) - .24 * var(--fp-name));
@@ -33,7 +29,7 @@
   .fp, .project-page, .not-found { --fp-u: 1.1px; --fp-margin: 16px; --fp-gap: 8px; }
 }
 @media (max-width: 700px) {
-  .fp, .project-page, .not-found { --fp-margin: 14px; --fp-name: 16px; --fp-nav: 13px; --fp-text: 13px; --fp-large: 18px; }
+  .fp, .project-page, .not-found { --fp-margin: 14px; --fp-name: 16px; --fp-text: 13px; }
 }
 /* One text size throughout; spacing steps in multiples of 8px (--gap is the gutter between columns). */
 :root { color-scheme: light; --paper: #eeeeeb; --white: #fff; --ink: #111; --edge: 28px; --top-edge: calc(var(--edge) - (1lh - 1cap) / 2); --gap: 40px; }
@@ -50,7 +46,7 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--ink); outline-o
 .identity > a { display: block; width: fit-content; cursor: pointer; }
 /* Project pages keep the front page's margins, name and text size. The top of
    a photograph lines up with the top of the name's capitals. */
-.project-page, .not-found { --edge: var(--fp-margin); --top-edge: var(--fp-margin); color: var(--fp-ink); font-size: var(--fp-text); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+.project-page, .not-found { --edge: var(--fp-margin); --top-edge: var(--fp-margin); color: var(--fp-ink); font-size: var(--fp-text); line-height: var(--fp-line); font-synthesis: none; -webkit-font-smoothing: antialiased; }
 /* Navigation links are undecorated until a return link is hovered or focused. */
 .identity > a, .index-return { text-decoration: none; }
 .index-return:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
@@ -87,8 +83,8 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 .contact-dialog[open] { display: grid; place-items: center; }
 .contact-dialog::backdrop { background: transparent; }
 .contact-close { position: fixed; top: var(--fp-top); right: var(--fp-margin); padding: 0 4px; background: transparent; font-size: 28px; line-height: 1; cursor: pointer; }
-.contact-form { display: grid; gap: 24px; width: min(440px, 100vw - 2 * var(--fp-margin)); font-size: var(--fp-text); line-height: 1.3; }
-.contact-form h2 { margin: 0; font-size: var(--fp-large); font-weight: 400; line-height: 1.16; }
+.contact-form { display: grid; gap: 24px; width: min(440px, 100vw - 2 * var(--fp-margin)); font-size: var(--fp-text); line-height: var(--fp-line); }
+.contact-form h2 { margin: 0; font: inherit; font-weight: var(--fp-strong); }
 .contact-form label { display: grid; gap: 4px; }
 .contact-form input, .contact-form textarea { width: 100%; padding: 4px 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; resize: none; caret-color: currentColor; }
 /* A chosen field shows only its flashing cursor: no box around it, nor the
@@ -116,7 +112,7 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 .gallery-group { display: flex; flex-direction: column; gap: 18px; }
 .gallery-group h2 { margin: 10px 0 0; font: inherit; }
 /* The first heading level with the name. */
-.gallery-group:first-child h2 { margin-top: -.29em; }
+.gallery-group:first-child h2 { margin-top: -.32em; }
 .project-video { width: 100%; margin: 0 0 18px; }
 .project-video video { display: block; width: 100%; height: auto; }
 .gallery-row > .project-video { width: auto; margin: 0; }

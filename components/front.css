@@ -40,7 +40,7 @@ body:has(.fp) { container-type: inline-size; }
 /* The header's columns are the photographs', so the sections sit over the third. */
 .fp-head { display: grid; grid-template-columns: repeat(3, var(--fp-col)) minmax(0, 1fr); column-gap: var(--fp-gap); align-items: baseline; margin-inline: var(--fp-margin); padding-top: var(--fp-top); }
 .fp-name { grid-column: 1; font-size: var(--fp-name); font-weight: var(--fp-strong); line-height: 1.2; white-space: nowrap; }
-.fp-nav { grid-column: 3 / -1; display: flex; flex-wrap: wrap; column-gap: calc(34 * var(--fp-u)); font-size: var(--fp-nav); line-height: 1.2; }
+.fp-nav { grid-column: 3 / -1; display: flex; flex-wrap: wrap; column-gap: calc(34 * var(--fp-u)); font-size: var(--fp-text); line-height: var(--fp-line); }
 
 /* The row: one photograph's width per card, sliding sideways past the right margin. */
 .fp-row {
@@ -54,7 +54,7 @@ body:has(.fp) { container-type: inline-size; }
 /* From the last caption line's baseline to the photograph is exactly the side
    margin. A line keeps (line height / 2 - .3565 × font size) under its
    baseline in Neue Haas (ascent .987, descent .274 of the size), taken off here. */
-.fp-caption { display: flex; flex-direction: column; margin-bottom: calc(var(--fp-margin) - var(--fp-caption-line) / 2 + .3565 * var(--fp-caption)); font-size: var(--fp-caption); line-height: var(--fp-caption-line); }
+.fp-caption { display: flex; flex-direction: column; margin-bottom: calc(var(--fp-margin) - (var(--fp-line) / 2 - .3565) * var(--fp-text)); font-size: var(--fp-text); line-height: var(--fp-line); }
 .fp-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #dddcd8; }
 .fp-row .fp-photo { aspect-ratio: auto; height: var(--fp-tall); }
 /* Photographs: when the site first loads, the first ones appear together once
@@ -70,13 +70,12 @@ body:has(.fp) { container-type: inline-size; }
 .fp-placeholder { background: #d9d8d3; }
 
 /* About, trustees, contact: a bold label in the first column, the text from
-   the second. The mission and the trustees large, the rest at the text size. */
+   the second, all at the text size. */
 .fp-info { padding-bottom: var(--fp-margin); }
 .fp-section { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--fp-gap); margin-inline: var(--fp-margin); }
-.fp-section { row-gap: 28px; padding-top: 112px; scroll-margin-top: 0; }
-.fp-label { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: var(--fp-text); font-weight: var(--fp-strong); line-height: 1.2; }
-.fp-statement { grid-column: 2 / -1; max-width: 46ch; margin: -.2em 0 0; font-size: var(--fp-large); line-height: 1.16; text-wrap: pretty; }
-.fp-body { grid-column: 2 / span 2; max-width: 62ch; margin: 0; font-size: var(--fp-text); line-height: 1.4; text-wrap: pretty; }
+.fp-section { row-gap: 1em; padding-top: 112px; scroll-margin-top: 0; }
+.fp-label { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: var(--fp-text); font-weight: var(--fp-strong); line-height: var(--fp-line); }
+.fp-statement, .fp-body { grid-column: 2 / span 2; max-width: 62ch; margin: 0; font-size: var(--fp-text); line-height: var(--fp-line); text-wrap: pretty; }
 .fp-body p { margin: 0; }
 .fp-body p + p { margin-top: 1em; }
 .fp-names { padding: 0; list-style: none; }

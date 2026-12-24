@@ -1,7 +1,7 @@
 # New Spaces
 
 This is a separate charity website adapted from Ben Broome's portfolio. Keep
-its current layout and sample projects useful for review while content and
+its current layout useful for review while content and
 branding are discussed with Shelter Studio. Do not invent programme details,
 charitable registration claims, contact addresses or confirmed domains.
 
